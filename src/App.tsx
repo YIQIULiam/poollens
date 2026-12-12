@@ -10,6 +10,7 @@ import Details from './Details'
 
 const invalid = 'Enter a valid Solana token address. Check for missing characters or extra spaces.'
 const noKey = 'Live checks are off. Add a CoinGecko API key on the server and restart, or view the sample report.'
+const base = import.meta.env.BASE_URL
 
 export default function App() {
   const [address, setAddress] = useState('')
@@ -44,9 +45,16 @@ export default function App() {
     const timeout = setTimeout(() => controller.abort('timeout'), 22_000)
     setLoading(true)
     try {
-      const response = await fetch('/api/analyze?mint=' + encodeURIComponent(mint), {
+      const response = await fetch(base + 'api/analyze?mint=' + encodeURIComponent(mint), {
         signal: controller.signal, cache: 'no-store',
       })
+      const contentType = response.headers.get('content-type') || ''
+      if (!contentType.includes('application/json')) {
+        if (pending.current === controller) {
+          setError(response.status === 404 ? noKey : 'Could not reach the analysis service. Check your connection and try again.')
+        }
+        return
+      }
       const body = await response.json()
       if (pending.current !== controller) return
       if (!response.ok) {
@@ -94,8 +102,8 @@ export default function App() {
   return <>
     <header className="navbar">
       <div className="wrap flex items-center justify-between h-full">
-        <a href="/" className="logo flex items-center gap-2" aria-label="PoolLens home">
-          <img src="/lens.svg" width="35" height="35" alt=""/>PoolLens
+        <a href={base} className="logo flex items-center gap-2" aria-label="PoolLens home">
+          <img src={base + 'lens.svg'} width="35" height="35" alt=""/>PoolLens
         </a>
         <nav className="flex items-center" aria-label="About">
           <button className="help" onClick={() => setDetail('help')}><CircleHelp size={17}/> How it works</button>
@@ -130,7 +138,7 @@ export default function App() {
               <span>Try an example</span>
               {examples.map(token => <button type="button" key={token.mint} onClick={() => analyze(token.mint)}
                 title={'Analyze ' + token.symbol} aria-pressed={address === token.mint}>
-                <img src={token.image} width={18} height={18} alt=""/>{token.symbol}
+                <img src={base + token.image.replace(/^\//, '')} width={18} height={18} alt=""/>{token.symbol}
               </button>)}
             </div>
             {error && <div id="search-error" role="alert" className="search-error"><CircleAlert size={17}/>{error}</div>}
@@ -149,7 +157,7 @@ export default function App() {
       </div>
     </main>
     <footer><div className="wrap">
-      <div className="foot-brand"><img src="/lens.svg" alt="" width="20" height="20" />PoolLens</div>
+      <div className="foot-brand"><img src={base + 'lens.svg'} alt="" width="20" height="20" />PoolLens</div>
       <div className="footer-copy"><Credit sample={data?.mode === 'sample'}/>
         {data && <span>{data.mode === 'sample' ? 'Preview' : 'Updated'} · {data.fetchedAt.slice(0, 19).replace('T', ' ')} UTC</span>}
       </div>

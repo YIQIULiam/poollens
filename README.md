@@ -1,8 +1,14 @@
 # PoolLens
 
+[![CI](https://github.com/YIQIULiam/poollens/actions/workflows/ci.yml/badge.svg)](https://github.com/YIQIULiam/poollens/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2563eb)](https://yiqiuliam.github.io/poollens/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-slate.svg)](LICENSE)
+
+English | [简体中文](README.zh-CN.md)
+
 PoolLens gives crypto newcomers a read-only Solana token health check and lets them see how much liquidity would remain if the largest trading pool disappeared.
 
-**Live Demo** — Cloudflare Pages link pending.
+**Live Demo** — [https://yiqiuliam.github.io/poollens/](https://yiqiuliam.github.io/poollens/) *(static interactive preview of the Orbit Token sample and liquidity stress test; run locally or deploy to Cloudflare Pages with a CoinGecko key for live token lookups)*.
 
 [Run locally](#run-locally) · [How CoinGecko API is used](#coingecko-api-usage) · [How Solana is used](#solana-integration) · [Tests and build](#tests-and-build)
 

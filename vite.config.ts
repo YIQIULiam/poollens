@@ -36,6 +36,7 @@ function localApi(mode: string): Plugin {
 }
 
 export default defineConfig(({ mode }) => ({
+  base: process.env.VITE_BASE || '/',
   plugins: [react(), tailwind(), localApi(mode)],
   server: {
     host: '127.0.0.1',

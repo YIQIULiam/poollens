@@ -168,7 +168,7 @@ export function Report({ data, show, refresh }: { data: Analysis; show: Show; re
   return <div className="report" aria-label="Token report">
     <div className="report-head">
       <div className="token-group">
-        {sample ? <SampleIcon/> : token ? <img src={token.image} width={46} height={46} alt=""/> :
+        {sample ? <SampleIcon/> : token ? <img src={import.meta.env.BASE_URL + token.image.replace(/^\//, '')} width={46} height={46} alt=""/> :
           <span className="letter">{name.slice(0, 1).toUpperCase()}</span>}
         <div className="min-w-0">
           <div className="token-title flex items-center flex-wrap gap-x-2 gap-y-1">
