@@ -1,0 +1,21 @@
+node_modules/
+dist/
+.local/
+.wrangler/
+coverage/
+
+# Keep only the blank template at the project root.
+.env
+.env.*
+!/.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
